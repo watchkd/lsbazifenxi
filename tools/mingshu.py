@@ -1036,7 +1036,7 @@ def _promo_html(now_year=None):
 
     文字是保底，图片是增强：**两条图路都不通时仍要给出微信号与体验链接**，
     不得输出会裂的图片标记，也不得为显示图片反复换图床（规矩见
-    `references/推广尾注.md`）。
+    `SKILL.md` §4.3 与 `references/09_命书体例.md`「交付形态」）。
     """
     pay = _qr_figure("appreciation.jpg", "赞赏码", "pay")
     wx = _qr_figure("wechat_qr.jpg", "盘叔微信", "wx")
