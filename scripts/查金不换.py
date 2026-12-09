@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""陆氏技能包 · 金不换检索（120 格全表，存 119 首）
+"""陆氏技能包 · 金不换检索（120 格全表，120 首全备）
 
 用法：
   python 查金不换.py --bazi "甲子 乙亥 庚戌 癸未"   # 取日干＋月支那一首
   python 查金不换.py --gan 庚                     # 该干十二月十二首
   python 查金不换.py --zhi 亥                     # 该月十干十首
   python 查金不换.py --gan 庚 --zhi 亥 --json       # 机器可读
-  python 查金不换.py --self-test                  # 校 120 格齐、119 首有文、28 字、无重复
+  python 查金不换.py --self-test                  # 校 120 格齐、120 首有文、28 字、无重复
 
 三条边界（写死在输出里，免得忘）：
   1. 只作粗判，不得单独断吉凶寿夭（R-L06）；
@@ -45,7 +45,7 @@ def fmt(r):
     head = "【%s日 · %s月】" % (r["gan"], r["zhi"])
     tag = "陆书所载" if r["gan"] == "甲" else "外源·神峰通考（引用须标源，不得称陆氏）"
     if not r["text"]:
-        return "%s %s\n  底本缺此首，不作引。\n" % (head, r["ord"])
+        return "%s %s\n  此格未收，不作引。\n" % (head, r["ord"])
     lines = ["%s %s　%s" % (head, r["ord"], tag),
              "  %s" % r["text"]]
     q = quzhe(r["text"])
@@ -82,10 +82,10 @@ def self_test():
     txts = [r["text"] for r in have]
     if len(set(txts)) != len(txts):
         bad.append("有重复诗首")
-    if len(have) != 119:
-        bad.append("有文 %d 首，应为 119" % len(have))
-    print("金不换：120 格 ｜ 存 %d 首 ｜ 缺 %s ｜ 28 字校验 %d 首"
-          % (len(have), "、".join(r["gan"] + r["zhi"] for r in rows if not r["text"]), len(have)))
+    if len(have) != 120:
+        bad.append("有文 %d 首，应为 120" % len(have))
+    miss = "、".join(r["gan"] + r["zhi"] for r in rows if not r["text"]) or "无"
+    print("金不换：120 格 ｜ 存 %d 首 ｜ 缺 %s ｜ 28 字校验 %d 首" % (len(have), miss, len(have)))
     if bad:
         print("FAIL")
         for b in bad:
