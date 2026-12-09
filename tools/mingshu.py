@@ -224,6 +224,8 @@ HTML_CSS = """
   details table{margin:10px 0;}
   footer{margin-top:52px; padding-top:18px; border-top:1px solid var(--line);
     font-size:12.5px; color:var(--ink2); line-height:1.8; text-align:center; letter-spacing:.2em;}
+  .xref{font-size:11.5px; color:#8e8577; line-height:1.9; text-align:center;
+    letter-spacing:.06em; margin:10px 0 0; text-indent:0;}
   .promo{margin-top:46px; border:1px solid var(--line); background:#fdf9f0;
     padding:28px 34px 24px; text-align:center;}
   .promo .ptitle{font-size:12px; color:var(--red); letter-spacing:.5em; margin:0 0 18px;}
@@ -1173,6 +1175,8 @@ def render_html(a, prose, calib=None, now_year=None, title=None, promo=True):
              'letter-spacing:.15em; margin-top:14px;">%s%s月批写</div>'
              % (cn_year((now_year or datetime.date.today().year)),
                 cn_num(datetime.date.today().month)),
+             '<p class="xref">断法体系出自陆致极《八字命理学》基礎·進階·動能分析三部教程。'
+             '本书只作断法应用；书中原理、算法与条文，欲究其详，请读原著。</p>',
              _promo_html(now_year) if promo else "", "", "</div>", "</body>", "</html>"]
     return "\n".join(body)
 
@@ -1276,6 +1280,9 @@ def self_test():
             bad.append("五行图解缺 %s" % must)
     if 'class="bar c-mu"' in html:
         bad.append("有 detail 时应出书里的五行生克圈，不该退回色条")
+    # 页尾原著指引：讲原理止于要点，深究指向原著（铁律 12），不许删
+    if 'class="xref"' not in html or "陆致极" not in html or "请读原著" not in html:
+        bad.append("页尾缺「请读原著」指引（讲原理的边界，不得删）")
     # 九级标尺：批者给档才画，档位须圈在那一格
     if 'class="chidu"' not in html or '<span class="on">稍弱</span>' not in html:
         bad.append("九级标尺未按 {{标尺:稍弱}} 落档")
