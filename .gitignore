@@ -1,0 +1,18 @@
+# 运行产物
+__pycache__/
+*.pyc
+*.pyo
+
+# 排盘中间件与试排稿
+pan.json
+*.log
+
+# 命书成品（个人交付物不进仓库）
+陆氏命书_*.html
+批词_*.md
+
+# 编辑器与系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
