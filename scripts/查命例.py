@@ -24,16 +24,30 @@ def load():
     return rows
 
 
+def tg_text(r):
+    """十神四位。旧库是 dict，新库是「年/月/日/时」字符串。"""
+    tg = r.get("ten_gods")
+    if isinstance(tg, dict):
+        return "/".join(v for v in (tg.get(k, "") for k in ("year", "month", "day", "hour")) if v)
+    return tg or ""
+
+
+def pages_text(r):
+    """出处页码。新库为 pages 列表，旧库为 sources。"""
+    if r.get("pages"):
+        return "；".join(r["pages"][:3])
+    return "；".join("%s%s" % (s.get("book", ""), s.get("page", ""))
+                     for s in (r.get("sources") or [])[:3])
+
+
 def fmt(r):
-    tg = "/".join(r["ten_gods"].get(k, "") for k in ("year", "month", "day", "hour") if r["ten_gods"].get(k))
+    tg = tg_text(r)
     life = f"{r['birth']}–{r['death']}" if (r["birth"] or r["death"]) else "—"
-    src = "；".join(f"{s['book']}{s['page']}" for s in r["sources"][:3])
+    src = pages_text(r)
     lines = [f"【{r['case_id']}】{r['name'] or '（未具名）'} {r['gender'] or ''} {life}",
              f"  四柱：{r['pillars']}　日主：{r['day_master']}　十神：{tg}",
              f"  大运：{r['luck'] or '—'}",
-             f"  出处：{src}"]
-    if r["quote"]:
-        lines.append(f"  断语：{r['quote']}")
+             f"  出处：{src or '—'}（断语回原书按页核对）"]
     return "\n".join(lines)
 
 
@@ -69,7 +83,7 @@ def main():
     if a.name:
         hit = [r for r in hit if a.name in (r["name"] or "")]
     if a.tg:
-        hit = [r for r in hit if any(a.tg in v for v in r["ten_gods"].values())]
+        hit = [r for r in hit if a.tg in tg_text(r)]
     if a.luck:
         hit = [r for r in hit if a.luck in (r["luck"] or "")]
 
